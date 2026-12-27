@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap11="http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap11 desktop rescap">
+  <!-- package.ps1 writes the version. Name and Publisher must be exactly those of Partner Center. -->
+  <Identity Name="50355JavierFerrerSB.Cornershot"
+            Publisher="CN=D2C898CD-B235-4828-BCBB-A94E6CC5306F"
+            Version="0.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Cornershot</DisplayName>
+    <PublisherDisplayName>Javier Ferrer SB</PublisherDisplayName>
+    <Logo>images\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+  <Applications>
+    <Application Id="Cornershot" Executable="cornershot.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Cornershot" Description="A fast screenshot tool for Windows"
+                          BackgroundColor="transparent"
+                          Square150x150Logo="images\Square150x150Logo.png"
+                          Square44x44Logo="images\Square44x44Logo.png">
+        <uap:DefaultTile Square71x71Logo="images\Square71x71Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="cornershot.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="CornershotLogin" Enabled="false" DisplayName="Cornershot" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <uap11:Capability Name="graphicsCaptureWithoutBorder" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,46 @@
+[package]
+name = "cornershot"
+version = "1.0.0"
+edition = "2024"
+description = "A fast screenshot tool for Windows"
+license = "MIT"
+repository = "https://github.com/javierferrersb/cornershot"
+publish = false
+
+[dependencies]
+png = "0.18.1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+windows-collections = "0.101"
+windows-core = "0.101"
+windows-numerics = "0.101.0"
+windows-time = "0.101"
+
+[dependencies.windows]
+version = "0.101.0"
+features = [
+  "AI_MachineLearning", "ApplicationModel_DataTransfer", "Foundation_Collections", "Foundation_Numerics", "Storage_Streams", "Graphics_Capture", "Graphics_DirectX_Direct3D11",
+  "Globalization", "Graphics_Imaging", "Media_Core", "Media_Ocr", "Media_Playback", "Security_Authorization_AppCapabilityAccess", "System", "UI_Composition_Desktop",
+  "Win32_Devices_Display", "Win32_Foundation", "Win32_UI_Accessibility",
+  "Win32_Graphics_Direct2D_Common", "Win32_Graphics_Direct3D11", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc",
+  "Win32_Graphics_DirectComposition", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_Media_Multimedia",
+  "Win32_Storage_FileSystem", "Win32_Storage_Xps",
+  "Win32_System_Com_StructuredStorage", "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Ole",
+  "Win32_System_Performance", "Win32_System_Power", "Win32_System_Variant",
+  "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_SystemServices",
+  "Win32_Security", "Win32_System_Threading",
+  "Win32_System_WinRT_Composition", "Win32_System_WinRT_Direct3D11",
+  "Win32_System_WinRT_Graphics_Capture",
+  "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+panic = "abort"
+strip = true

@@ -2,11 +2,11 @@
 <h1 align="center">Cornershot</h1>
 <p align="center">macOS screenshot experience for Windows.</p>
 
-![Cornershot captures an area, marks it up, captures a window and records a video](docs/demo.webp)
+![Cornershot captures an area, marks it up, captures a window, records a video and shows its two themes](docs/demo.webp)
 
 Press a shortcut and drag. The picture floats in the corner of the screen. Drag it into an app, click it to mark it up, or ignore it and it goes to your folder.
 
-[Watch the full video](docs/cornershot.mp4) (39 seconds, no sound)
+[Open it as a video](docs/cornershot.mp4) to pause it or to see it in full quality (39 seconds, no sound).
 
 ## Install
 

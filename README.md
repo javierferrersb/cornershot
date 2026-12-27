@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="96" alt=""></p>
 <h1 align="center">Cornershot</h1>
-<p align="center">A fast screenshot tool for Windows 11.</p>
+<p align="center">macOS screenshot experience for Windows.</p>
 
 ![Cornershot captures an area, marks it up, captures a window and records a video](docs/demo.webp)
 

@@ -1,6 +1,14 @@
 <p align="center"><img src="docs/icon.png" width="96" alt=""></p>
 <h1 align="center">Cornershot</h1>
 <p align="center">macOS screenshot experience for Windows.</p>
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9NV6CB3B7097">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg">
+      <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get Cornershot from the Microsoft Store">
+    </picture>
+  </a>
+</p>
 
 ![Cornershot captures an area, marks it up, captures a window, records a video and shows its two themes](docs/demo.webp)
 

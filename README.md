@@ -10,7 +10,9 @@ Press a shortcut and drag. The picture floats in the corner of the screen. Drag 
 
 ## Install
 
-Download the zip file from [Releases](https://github.com/javierferrersb/cornershot/releases), unpack it and start `cornershot.exe`. There is no installer. The app lives in the tray.
+Get Cornershot from the [Microsoft Store](https://apps.microsoft.com/detail/9NV6CB3B7097). It is free, and the Store keeps it up to date.
+
+You can also download the zip file from [Releases](https://github.com/javierferrersb/cornershot/releases), unpack it and start `cornershot.exe`. There is no installer. The app lives in the tray.
 
 The program on GitHub has no signature, so Windows can show a warning at the first start.
 

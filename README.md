@@ -10,11 +10,9 @@
   </a>
 </p>
 
-![Cornershot captures an area, marks it up, captures a window, records a video and shows its two themes](docs/demo.webp)
+![On the left, a new screenshot floats in the corner of the screen. On the right, the same screenshot is open in the Markup editor.](docs/main.png)
 
 Press a shortcut and drag. The picture floats in the corner of the screen. Drag it into an app, click it to mark it up, or ignore it and it goes to your folder.
-
-[Open it as a video](docs/cornershot.mp4) to pause it or to see it in full quality (39 seconds, no sound).
 
 ## Install
 
@@ -38,6 +36,10 @@ Cornershot needs Windows 11.
 Add <kbd>Ctrl</kbd> to copy and save no file. You can change all shortcuts in Settings, and choose what Print Screen does.
 
 ## What it does
+
+![Cornershot captures an area, marks it up, captures a window, records a video and shows its two themes](docs/demo.webp)
+
+[Open it as a video](docs/cornershot.mp4) to pause it or to see it in full quality (39 seconds, no sound).
 
 ### Mark up
 

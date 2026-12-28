@@ -2,6 +2,22 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The last place of the mouse over a list. Windows also reports a move when only a window
+/// behind the list moves. Such a report must not change the line that the keys chose.
+#[derive(Default)]
+pub struct Moves<T>(Option<T>);
+
+impl<T: Copy + PartialEq> Moves<T> {
+    /// True if the mouse is at a new place.
+    pub fn new_place(&mut self, at: T) -> bool {
+        self.0.replace(at) != Some(at)
+    }
+    /// The mouse left the list.
+    pub fn left(&mut self) {
+        self.0 = None;
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Pt {
     pub x: i32,
@@ -276,6 +292,17 @@ pub fn corner(work: Rect, w: i32, h: i32, busy: &[Rect]) -> Pt {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_still_mouse_does_not_choose() {
+        let mut m = Moves::default();
+        assert!(m.new_place(pt(5, 5)));
+        assert!(!m.new_place(pt(5, 5)));
+        assert!(m.new_place(pt(5, 6)));
+        m.left();
+        assert!(m.new_place(pt(5, 6)));
+    }
+
     const NONE: Mods = Mods {
         space: false,
         shift: false,

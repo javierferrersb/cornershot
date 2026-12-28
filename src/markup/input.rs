@@ -569,6 +569,7 @@ impl Editor {
                         let to = pop.part(a, q);
                         self.slide(a, to);
                     }
+                    _ if !pop.moves.new_place(q) => {}
                     _ => {
                         ok(pop.point(Some(q), &m));
                         if let Some(Act::Font(i)) = pop.hit(q) {
@@ -577,7 +578,10 @@ impl Editor {
                     }
                 }
             }
-            WM_MOUSELEAVE => ok(pop.point(None, &m)),
+            WM_MOUSELEAVE => {
+                pop.moves.left();
+                ok(pop.point(None, &m));
+            }
             WM_LBUTTONDOWN | WM_LBUTTONDBLCLK => match pop.hit(q) {
                 Some(Act::Pad) => {
                     unsafe { SetCapture(pop.hwnd) };

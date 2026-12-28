@@ -4,7 +4,7 @@
 //! The window of a menu is clear and covers all displays, so a click beside the menu closes
 //! it. It never takes the focus: the keyboard hook gives it the keys.
 
-use crate::geom::{Pt, Rect, pt};
+use crate::geom::{Moves, Pt, Rect, pt};
 use crate::gfx::*;
 use crate::markup::parts::{ICON, ROUND, THIN, icon};
 use crate::markup::{FADE_MS, Glass, Shade, icons, p, see_through};
@@ -428,6 +428,7 @@ impl Shown {
 
     fn run(&mut self) -> usize {
         let mut m = MSG::default();
+        let mut moves = Moves::default();
         while unsafe { GetMessageW(&mut m, None, 0, 0) }.as_bool() {
             let ours = m.hwnd == self.hwnd;
             match m.message {
@@ -439,8 +440,11 @@ impl Shown {
                 // The choice is made, so the mouse and the keys can't change it.
                 WM_MOUSEFIRST..=WM_MOUSELAST | MSG_KEY if self.blink.is_some() => {}
                 WM_MOUSEMOVE if ours => {
-                    let hot = self.hit(m.pt.into());
-                    self.point(hot);
+                    let at: Pt = m.pt.into();
+                    if moves.new_place(at) {
+                        let hot = self.hit(at);
+                        self.point(hot);
+                    }
                 }
                 WM_LBUTTONDOWN | WM_RBUTTONDOWN | WM_MBUTTONDOWN if ours => {
                     if !self.at.has(m.pt.into()) {

@@ -10,7 +10,7 @@ use super::paint::geometry;
 use super::parts::*;
 use super::prefs::{RECENT, Sign};
 use super::tint::{self, Tint};
-use crate::geom::{Pt, Rect};
+use crate::geom::{Moves, Pt, Rect};
 use crate::gfx::*;
 use crate::theme::{Colors, Design, part};
 use windows::UI::Composition::ContainerVisual;
@@ -656,6 +656,7 @@ pub struct Pop {
     blink: Option<Act>,
     /// The pointer, until a key moves the choice.
     pub mouse: Option<P>,
+    pub moves: Moves<P>,
     k: f32,
     reach: f32,
     theme: Colors,
@@ -745,6 +746,7 @@ impl Pop {
             hover: None,
             blink: None,
             mouse: None,
+            moves: Moves::default(),
             k,
             reach,
             theme,

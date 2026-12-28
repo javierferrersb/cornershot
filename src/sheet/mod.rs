@@ -3,6 +3,7 @@
 mod pages;
 mod paint;
 
+use crate::ask;
 use crate::capture;
 use crate::geom::Pt;
 use crate::gfx::*;
@@ -96,8 +97,6 @@ fn close() {
     let old = SHEET.with(|s| s.borrow_mut().take());
     if let Some(s) = old {
         let _ = unsafe { DestroyWindow(s.hwnd) };
-        // At the first start, the question of Windows comes after the welcome window.
-        std::thread::spawn(system::ask_for_captures);
     }
 }
 
@@ -239,7 +238,8 @@ impl Sheet {
             let _ = GetWindowRect(self.hwnd, &mut r);
             let how = SWP_NOZORDER | SWP_NOACTIVATE;
             let l = (r.left + r.right - w as i32) / 2;
-            let _ = SetWindowPos(self.hwnd, None, l, r.top, w as i32, h as i32, how);
+            let t = (r.top + r.bottom - h as i32) / 2;
+            let _ = SetWindowPos(self.hwnd, None, l, t, w as i32, h as i32, how);
         }
         ok(self.dress_again(self.k));
     }
@@ -292,7 +292,15 @@ impl Sheet {
         let was = self.model.record;
         self.record(None);
         match a {
+            // The question of Windows does not come without a warning.
+            Act::Close if self.model.page != Page::Question && ask::needed() => {
+                self.go(Page::Question);
+            }
             Act::Close => return true,
+            Act::Ask => {
+                ask::for_captures(self.main);
+                return true;
+            }
             Act::Go(p) => self.go(p),
             Act::Record(i) if was != Some(i) => self.record(Some(i)),
             Act::Record(_) => {}

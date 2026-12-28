@@ -10,7 +10,7 @@
 | Win+Shift+5 | Toolbar for pictures and videos, with an adjustable area, timer and options. During a recording, it stops the recording |
 | Add Ctrl | Copies to the clipboard and saves no file |
 
-**Settings…** in the tray menu changes them. There you also choose what Print Screen does: nothing new (Windows keeps it), the entire screen, the crosshair or the toolbar. The first start shows the shortcuts in a welcome window.
+**Settings…** in the tray menu changes them. There you also choose what Print Screen does: nothing new (Windows keeps it), the entire screen, the crosshair or the toolbar. The first start shows the shortcuts in a welcome window. From then on, Cornershot opens when you sign in to Windows. The switch **Open at Login** in that window, in Settings and in the tray menu changes this. In the version from the Store, a popup of Windows then asks about the screenshot border. Accept it to record without a border around the screen.
 
 There are two themes. **Cupertino** is the normal one: clear glass, round corners and blue menus. **Redmond** has one line of tools with the window buttons of Windows, and uses its accent color. The welcome window asks for one, and Settings changes it at any time.
 

@@ -45,6 +45,9 @@ pub const MSG_CHANGED: u32 = WM_APP + 30;
 /// Keys for a new shortcut: wparam = the packed shortcut. Without a key, only the keys that
 /// a person holds changed.
 pub const MSG_PRESSED: u32 = WM_APP + 31;
+/// The question of Windows about captures: lparam = Box<Option<Rect>>, its place while it is
+/// open.
+pub const MSG_ASK: u32 = WM_APP + 32;
 
 pub const T_COUNT: usize = 1;
 pub const T_STAY: usize = 2;

@@ -25,7 +25,7 @@ use crate::system::*;
 use crate::theme;
 use crate::thumb::{HAND_OVER_MS, LEAVE_MS, STAY_MS, Sky, Thumb};
 use crate::worker::{self, Job, Order, Shot, What};
-use crate::{clipboard, debug, log, share, sheet};
+use crate::{ask, clipboard, debug, log, share, sheet};
 use corner::{Panels, Then, drag_out, restart_stay, throw_away};
 use film::Filming;
 use menus::*;
@@ -65,6 +65,8 @@ struct App {
     jobs: Sender<Order>,
     /// The recording that runs now.
     film: Option<Filming>,
+    /// It helps with a question of Windows.
+    card: Option<ask::Card>,
     icon: HICON,
     /// The size of the taskbar icon, if the taskbar is dark, and if a recording runs.
     icon_look: (i32, bool, bool),
@@ -199,6 +201,7 @@ pub fn run() -> Result<()> {
             panels: None,
             jobs,
             film: None,
+            card: None,
             icon,
             icon_look,
         };
@@ -208,9 +211,13 @@ pub fn run() -> Result<()> {
         APP.with(|a| *a.borrow_mut() = Some(app));
         hook::start(main);
         if new {
+            // A test copy must not change what opens at login.
+            if from_store() || !debug() {
+                at_login_by_default();
+            }
             open_sheet(sheet::Page::Welcome);
-        } else {
-            std::thread::spawn(ask_for_captures);
+        } else if ask::needed() {
+            open_sheet(sheet::Page::Question);
         }
 
         let mut m = MSG::default();
@@ -268,6 +275,19 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESU
         MSG_CHANGED => {
             let c = unsafe { Box::from_raw(l.0 as *mut sheet::Change) };
             with(|a| a.changed(*c));
+            return done;
+        }
+        MSG_ASK => {
+            let at = unsafe { Box::from_raw(l.0 as *mut Option<Rect>) };
+            with(|a| {
+                a.card = None;
+                if let Some(q) = *at {
+                    match ghost_window().and_then(|h| ask::Card::open(&a.gfx, h, q)) {
+                        Ok(c) => a.card = Some(c),
+                        Err(e) => log(&format!("card: {e}")),
+                    }
+                }
+            });
             return done;
         }
         MSG_FAILED | MSG_NOT_SAVED => {

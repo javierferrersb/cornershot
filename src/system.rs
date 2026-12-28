@@ -4,8 +4,6 @@ use crate::geom::{Pt, pt};
 use crate::log;
 use std::path::PathBuf;
 use windows::ApplicationModel::{Package, StartupTask, StartupTaskState};
-use windows::Graphics::Capture::{GraphicsCaptureAccess, GraphicsCaptureAccessKind};
-use windows::Security::Authorization::AppCapabilityAccess::AppCapabilityAccessStatus;
 use windows::Win32::Foundation::*;
 use windows::Win32::System::Com::*;
 use windows::Win32::System::Registry::*;
@@ -192,20 +190,6 @@ fn set_startup_task(on: bool) -> Result<()> {
     Ok(())
 }
 
-/// Lets a Store app capture without the yellow line of Windows around the window or display.
-/// Windows asks the user one time, and remembers the answer.
-/// Other programs need no permission.
-pub fn ask_for_captures() {
-    if !from_store() {
-        return;
-    }
-    let ask = || GraphicsCaptureAccess::RequestAccessAsync(GraphicsCaptureAccessKind::Borderless);
-    match ask().and_then(|a| a.join()) {
-        Ok(AppCapabilityAccessStatus::Allowed) => {}
-        r => log(&format!("capture without a line: {r:?}")),
-    }
-}
-
 /// True if Windows starts exactly this program at login.
 pub fn at_login() -> bool {
     if from_store() {
@@ -241,6 +225,24 @@ pub fn at_login() -> bool {
         );
         let end = v.iter().position(|c| *c == 0).unwrap_or(0);
         r.is_ok() && v[..end] == *login_command() && off[0] & 1 == 0
+    }
+}
+
+/// At the first start, the app opens at login from then on. The welcome window shows it, with
+/// a switch. An earlier choice of the user stays: also one in Task Manager or Settings.
+pub fn at_login_by_default() {
+    let free = if from_store() {
+        startup_task()
+            .and_then(|t| t.State())
+            .is_ok_and(|s| s == StartupTaskState::Disabled)
+    } else {
+        [RUN_KEY, APPROVED_KEY].iter().all(|key| unsafe {
+            let name = w!("Cornershot");
+            RegGetValueW(HKEY_CURRENT_USER, *key, name, RRF_RT_ANY, None, None, None).is_err()
+        })
+    };
+    if free {
+        set_at_login(true);
     }
 }
 

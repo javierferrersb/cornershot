@@ -19,6 +19,8 @@ const ISSUES: &str = "https://github.com/javierferrersb/cornershot/issues";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
     Welcome,
+    /// Before the question of Windows about the line around captures.
+    Question,
     Shortcuts,
     About,
 }
@@ -31,6 +33,8 @@ pub enum Act {
     Record(usize),
     Print(PrintKey),
     Login,
+    /// Windows asks its question.
+    Ask,
     Theme(Design),
     /// The usual shortcuts.
     Usual,
@@ -217,6 +221,12 @@ impl Laid {
         ];
         self.choice(r, &all.map(|(n, d)| (n, Act::Theme(d), d == now, 74.0)));
     }
+    fn login_row(&mut self, r: &Bx, on: bool) {
+        self.name(r, "", "Open at Login", "");
+        let (r, y) = (r.r - PAD, r.mid().y);
+        let at = Bx::new(r - 38.0, y - 10.0, r, y + 10.0);
+        self.put(at, Show::Switch(on), Some(Act::Login));
+    }
     /// A few names at the right of a row, of which one is on: the name, what a click does, if
     /// it is on, the width.
     fn choice(&mut self, row: &Bx, all: &[(&'static str, Act, bool, f32)]) {
@@ -244,6 +254,7 @@ pub fn lay(m: &Model) -> Laid {
     };
     match m.page {
         Page::Welcome => welcome(&mut p, m),
+        Page::Question => question(&mut p),
         Page::Shortcuts => shortcuts(&mut p, m),
         Page::About => about(&mut p),
     }
@@ -268,17 +279,44 @@ fn welcome(p: &mut Laid, m: &Model) {
     }
     let hint = "Add [Ctrl] to copy the picture.  With the crosshair, [Space] picks a window.";
     p.put(Bx::new(l, 216.0, W - SIDE, 240.0), Show::Hint(hint), None);
-    let rows = p.card(254.0, 2, ROW);
+    let rows = p.card(254.0, 3, ROW);
     p.theme_row(&rows[0], m.design);
     p.print_row(&rows[1], m.print);
+    p.login_row(&rows[2], m.login);
     let button = |name, main| Show::Button { name, main };
-    let done = Bx::new(W - SIDE - 68.0, 364.0, W - SIDE, 394.0);
+    let done = Bx::new(W - SIDE - 68.0, 410.0, W - SIDE, 440.0);
     let more = Bx::new(done.l - 90.0, done.t, done.l - 8.0, done.b);
     let go = Some(Act::Go(Page::Shortcuts));
     p.put(more, button("Settings…", false), go);
     p.main = Some(Act::Close);
     p.put(done, button("Done", true), p.main);
-    p.h = 414.0;
+    p.h = 460.0;
+}
+
+fn question(p: &mut Laid) {
+    let l = SIDE + 2.0;
+    let title = Bx::new(l, 24.0, W - 50.0, 52.0);
+    let s = "One last step";
+    p.write(title, s, 21.0, true, false, Ink::Strong);
+    for (y, s, ink) in [
+        (
+            64.0,
+            "Please accept the popup that will appear now.",
+            Ink::Strong,
+        ),
+        (
+            86.0,
+            "It lets you record without a border around the screen.",
+            Ink::Dim,
+        ),
+    ] {
+        p.text(Bx::new(l, y, W - SIDE, y + 20.0), s, 13.5, ink);
+    }
+    p.main = Some(Act::Ask);
+    let (name, main) = ("Continue", true);
+    let at = Bx::new(W - SIDE - 90.0, 126.0, W - SIDE, 156.0);
+    p.put(at, Show::Button { name, main }, p.main);
+    p.h = 176.0;
 }
 
 /// Both pages of the settings have the same height, so that the window stays still.
@@ -323,10 +361,7 @@ fn shortcuts(p: &mut Laid, m: &Model) {
     let rows = p.card(250.0, 3, ROW);
     p.print_row(&rows[0], m.print);
     p.theme_row(&rows[1], m.design);
-    p.name(&rows[2], "", "Open at Login", "");
-    let (r, y) = (rows[2].r - PAD, rows[2].mid().y);
-    let at = Bx::new(r - 38.0, y - 10.0, r, y + 10.0);
-    p.put(at, Show::Switch(m.login), Some(Act::Login));
+    p.login_row(&rows[2], m.login);
     let usual = Show::Button {
         name: "Restore Shortcuts",
         main: false,
@@ -377,7 +412,7 @@ mod tests {
 
     #[test]
     fn everything_is_inside_and_fits_a_small_display() {
-        for which in [Page::Welcome, Page::Shortcuts, Page::About] {
+        for which in [Page::Welcome, Page::Question, Page::Shortcuts, Page::About] {
             let p = page(which);
             for a in &p.parts {
                 let b = a.at;
@@ -390,7 +425,7 @@ mod tests {
 
     #[test]
     fn each_button_gets_its_own_click() {
-        for which in [Page::Welcome, Page::Shortcuts, Page::About] {
+        for which in [Page::Welcome, Page::Question, Page::Shortcuts, Page::About] {
             let p = page(which);
             for a in p.parts.iter().filter(|a| a.act.is_some()) {
                 let m = a.at.mid();

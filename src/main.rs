@@ -2,6 +2,7 @@
 //! Cornershot: a fast screenshot tool for Windows.
 
 mod app;
+mod ask;
 mod capture;
 mod clipboard;
 mod clock;

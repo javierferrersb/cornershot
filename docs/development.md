@@ -26,6 +26,7 @@ cargo fmt --check
 
 - `hook.rs`: a keyboard hook, because Windows keeps Win+Shift+number for the taskbar. It handles the shortcuts and Print Screen, and all keys only while a capture is open or while Settings waits for a new shortcut. It stores nothing.
 - `keys.rs`: the shortcuts, their names, and which ones are not possible.
+- `ask.rs`: the question of Windows about the line around captures (only in the Store version), and the card that points to "Yes".
 - `sheet/`: the welcome window and the settings. `pages.rs` lists the parts and their places, `paint.rs` draws them.
 - `overlay.rs`: one transparent window. DWM moves the shapes on the GPU, so a drag draws nothing again. The window never takes the focus.
 - `cursor.rs`: the pointers. The numbers are a part of the pointer picture, so the display hardware moves them without a delay.
